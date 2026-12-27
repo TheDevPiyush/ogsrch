@@ -20,7 +20,7 @@ fn is_ignored(entry: &DirEntry) -> bool {
     }
 }
 
-pub fn search(path: &str, target_file: &str, search_all: Option<&str>) -> Option<String> {
+pub fn search_op(path: &str, target_file: &str, search_all: Option<&str>) -> Option<String> {
     let mut search_all_flag = false;
 
     if search_all == Some("--all") {
