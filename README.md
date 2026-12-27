@@ -63,3 +63,4 @@ ogsrch -s . readme | wc -l
 ## Status
 
 ogsrch is a work in progress, and more commands are on the way.
+All the code for this project is 100% hand-written by me, no AI or vibe-coding is being used.
