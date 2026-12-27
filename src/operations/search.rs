@@ -20,8 +20,9 @@ fn is_ignored(entry: &DirEntry) -> bool {
     }
 }
 
-pub fn search_op(path: &str, target_file: &str, search_all: Option<&str>) -> Option<String> {
+pub fn search_op(path: &str, target_file: &str, search_all: Option<&str>) -> Vec<String> {
     let mut search_all_flag = false;
+    let target = target_file.to_lowercase();
 
     if search_all == Some("--all") {
         search_all_flag = true
@@ -31,14 +32,15 @@ pub fn search_op(path: &str, target_file: &str, search_all: Option<&str>) -> Opt
         .into_iter()
         .filter_entry(|e| search_all_flag || !is_ignored(e));
 
+    let mut found: Vec<String> = Vec::new();
+
     for entry in walker.filter_map(|e| e.ok()) {
         // println!("{}", entry.path().display()); -- this prints folder names in loop, looks really cool
-
         if let Some(name) = entry.file_name().to_str() {
-            if name.contains(target_file) {
-                return Some(entry.path().display().to_string());
+            if name.to_lowercase().contains(&target) {
+                found.push(entry.path().display().to_string());
             }
         }
     }
-    None
+    return found;
 }

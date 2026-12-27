@@ -1,5 +1,9 @@
-use std::{fs, io};
+use std::{
+    fs::File,
+    io::{self, Write},
+};
 
-pub fn create_op(file_name: &str, content: &str) -> Result<(), io::Error> {
-    fs::write(file_name, content)
+pub fn create_op(file_name: &str, text: &str) -> Result<(), io::Error> {
+    let mut file = File::create_new(file_name)?;
+    file.write_all(text.as_bytes())
 }
