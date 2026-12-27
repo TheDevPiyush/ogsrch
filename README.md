@@ -64,4 +64,4 @@ ogsrch -s . readme | wc -l
 
 ogsrch is a work in progress, and more commands are on the way.
 
-codebase for ogsrch is hand-written by me, not vibe-coded. I used AI only as a learning aid, for explanations, reviews and example snippets.
+codebase for ogsrch is hand-written by me, not vibe-coded. I use AI only as a learning aid, for explanations, reviews and example snippets.
