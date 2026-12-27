@@ -1,0 +1,7 @@
+[package]
+edition = "2024"
+name = "ogsrch"
+version = "0.1.0"
+
+[dependencies]
+walkdir = "3.0.0"
