@@ -6,17 +6,19 @@ The terminal has a different command for every little file task, each with its o
 
 ## The problem
 
-Say you want to find pictures of your cat in your pc, without digging through `node_modules`:
+Say you want to find all .env.local files in your pc, without digging through `node_modules`:
 
 ```bash
-$ find . -iname "*my_cat_pic.png*" -not -path "*/node_modules/*"
+$ find . -iname "*.env.local*" -not -path "*/node_modules/*"
 ```
 
 It works, but who remembers that? With ogsrch:
 
 ```bash
-$ ogsrch -s ~ "my_cat_pic.png"
-/home/piyush/Pictures/my_cat_pic.png
+$ ogsrch -s ~ ".env.local"
+/home/piyush/code_projects/org/edufnd.com/codefrnd/frontend/.env.local
+/home/piyush/code_projects/personal/important/multiplayer-ludo-game/web/.env.local
+/home/piyush/code_projects/personal/important/thedevpiyush.com---v2/.env.local
 ```
 
 - **Too many commands to remember.** One tool, with short and consistent flags.
