@@ -15,8 +15,8 @@ find . -iname "*readme*" -not -path "*/node_modules/*"
 It works, but who remembers that? With ogsrch:
 
 ```bash
-> ogsrch -s ~ "my_cat_birthday_pic.png"
-/home/piyush/Pictures/my_cat_birthday_pic.png
+> ogsrch -s ~ "my_cat_pic.png"
+/home/piyush/Pictures/my_cat_pic.png
 ```
 
 - **Too many commands to remember.** One tool, with short and consistent flags.
