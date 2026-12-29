@@ -6,16 +6,16 @@ The terminal has a different command for every little file task, each with its o
 
 ## The problem
 
-Say you want to find every README in your projects, without digging through `node_modules`:
+Say you want to find pictures of your cat in your pc, without digging through `node_modules`:
 
 ```bash
-find . -iname "*my_cat_pic.png*" -not -path "*/node_modules/*"
+$ find . -iname "*my_cat_pic.png*" -not -path "*/node_modules/*"
 ```
 
 It works, but who remembers that? With ogsrch:
 
 ```bash
-> ogsrch -s ~ "my_cat_pic.png"
+$ ogsrch -s ~ "my_cat_pic.png"
 /home/piyush/Pictures/my_cat_pic.png
 ```
 
