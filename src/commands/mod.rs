@@ -2,6 +2,7 @@ use std::env;
 
 mod create;
 mod delete;
+mod grep;
 mod read;
 mod search;
 
@@ -23,6 +24,8 @@ pub fn main() {
 
         "-s" => search::search_cmd(args.next(), args.next(), args.next_if_eq("--all")),
 
+        "-g" => grep::grep_cmd(args.next(), args.next(), args.next_if_eq("--all")),
+        
         "piyush" => println!("Merry Christmas. This project has started today on 25 Dec 2026."),
 
         other => {

@@ -9,7 +9,7 @@ const IGNORED: &[&str] = &[
     "venv",
 ];
 
-fn is_ignored(entry: &DirEntry) -> bool {
+pub fn is_ignored(entry: &DirEntry) -> bool {
     if entry.depth() == 0 || !entry.file_type().is_dir() {
         return false;
     }
