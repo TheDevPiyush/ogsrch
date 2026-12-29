@@ -9,7 +9,7 @@ The terminal has a different command for every little file task, each with its o
 Say you want to find every README in your projects, without digging through `node_modules`:
 
 ```bash
-find . -iname "*readme*" -not -path "*/node_modules/*"
+find . -iname "*my_cat_pic.png*" -not -path "*/node_modules/*"
 ```
 
 It works, but who remembers that? With ogsrch:
