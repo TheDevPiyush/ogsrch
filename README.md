@@ -6,7 +6,7 @@ The terminal has a different command for every little file task, each with its o
 
 ## The problem
 
-Say you want to find all .env.local files in your pc, without digging through `node_modules`:
+Say you want to find all **.env.local** files in your pc, without digging through `node_modules`:
 
 ```bash
 $ find . -iname "*.env.local*" -not -path "*/node_modules/*"
