@@ -11,7 +11,7 @@ pub fn main() {
     let mut args = env::args().skip(1).peekable();
 
     let Some(arg) = args.next() else {
-        println!("no command provided!");
+        help::help_cmd();
         return;
     };
     //
@@ -34,7 +34,9 @@ pub fn main() {
         "piyush" => println!("Merry Christmas. This project has started today on 25 Dec 2026."),
 
         other => {
-            println!("WRONG COMMAND : {other}");
+            eprintln!("COMMAND NOT AVAILABLE : {other}");
+            println!();
+            help::help_cmd();
             return;
         }
     }

@@ -1,7 +1,7 @@
 pub fn help_cmd() {
     println!(
         "\
-ogsrch - ogsrch - one simple command in place of find, grep, cat, touch and rm
+ogsrch - one simple command in place of find, grep, cat, touch and rm
 
 Usage:
   ogsrch -s <path> <name> [--all]    Search files and folders by name
