@@ -18,6 +18,12 @@ curl --proto '=https' --tlsv1.2 -LsSf https://github.com/thedevpiyush/ogsrch/rel
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/thedevpiyush/ogsrch/releases/latest/download/ogsrch-installer.ps1 | iex"
 ```
 
+**With Cargo:**
+
+```bash
+cargo install ogsrch
+```
+
 **From source** (needs [Rust](https://rustup.rs) 1.85 or newer):
 
 ```bash
