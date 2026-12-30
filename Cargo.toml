@@ -1,7 +1,13 @@
 [package]
+categories = ["command-line-utilities"]
+description = "One simple command in place of find, grep, cat, touch and rm"
 edition = "2024"
+keywords = ["cli", "search", "grep", "find", "files"]
+license = "MIT"
 name = "ogsrch"
-version = "0.1.2"
+readme = "README.md"
+repository = "https://github.com/thedevpiyush/ogsrch"
+version = "0.1.1"
 
 [dependencies]
 walkdir = "3.0.0"
