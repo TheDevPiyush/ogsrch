@@ -1,48 +1,62 @@
 # ogsrch
 
-ogsrch is a simple, fast command-line tool for working with files, written in Rust.
+One simple command in place of `find`, `grep`, `cat`, `touch` and `rm`.
 
 The terminal has a different command for every little file task, each with its own flags to remember. ogsrch brings them together in one easy tool, so you can get things done without looking up the syntax every time.
 
-## The problem
+## Install
 
-Say you want to find all **.env.local** files in your pc, without digging through `node_modules`:
+**Linux and macOS:**
 
 ```bash
-$ find . -iname "*.env.local*" -not -path "*/node_modules/*"
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/thedevpiyush/ogsrch/releases/latest/download/ogsrch-installer.sh | sh
+```
+
+**Windows (PowerShell):**
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/thedevpiyush/ogsrch/releases/latest/download/ogsrch-installer.ps1 | iex"
+```
+
+**From source** (needs [Rust](https://rustup.rs) 1.85 or newer):
+
+```bash
+git clone https://github.com/thedevpiyush/ogsrch.git
+cd ogsrch
+cargo install --path .
+```
+
+Then run `ogsrch --help` to get started.
+
+## The problem
+
+Say you want to find every `.env.local` file in your home folder, without digging through `node_modules`:
+
+```bash
+find ~ -iname "*.env.local*" -not -path "*/node_modules/*"
 ```
 
 It works, but who remembers that? With ogsrch:
 
 ```bash
-$ ogsrch -s ~ ".env.local"
-/home/piyush/code_projects/org/edufnd.com/codefrnd/frontend/.env.local
-/home/piyush/code_projects/personal/important/multiplayer-ludo-game/web/.env.local
-/home/piyush/code_projects/personal/important/thedevpiyush.com---v2/.env.local
+$ ogsrch -s ~ .env.local
+/home/you/projects/blog/frontend/.env.local
+/home/you/projects/shop/web/.env.local
+/home/you/projects/portfolio/.env.local
 ```
 
 - **Too many commands to remember.** One tool, with short and consistent flags.
 - **Noisy results.** Hidden folders and ones like `node_modules` and `target` are skipped by default.
 - **Slow searches.** Skipping those folders also makes searching much faster.
 
-## Install
-
-You'll need [Rust](https://rustup.rs) 1.77 or newer.
-
-```bash
-git clone git@github.com:TheDevPiyush/ogsrch.git
-cd ogsrch
-cargo install --path .
-```
-
 ## Usage
 
 ```bash
-# Search the current folder
+# Search files and folders by name
 ogsrch -s . readme
 
-# Search your home folder
-ogsrch -s ~ .env.example
+# Search for text inside files
+ogsrch -g . "hello world"
 
 # Include hidden and ignored folders
 ogsrch -s . config --all
@@ -57,6 +71,8 @@ ogsrch -c notes.md "hello world"
 ogsrch -d notes.md
 ```
 
+Text search skips binary files and anything over 5 MB.
+
 It works with other tools too:
 
 ```bash
@@ -67,4 +83,8 @@ ogsrch -s . readme | wc -l
 
 ogsrch is a work in progress, and more commands are on the way.
 
-codebase for ogsrch is hand-written by me, not vibe-coded. I use AI only as a learning aid, for explanations, reviews and example snippets.
+The codebase is hand-written by me, not vibe-coded. I use AI only as a learning aid, for explanations, reviews and example snippets.
+
+## License
+
+[MIT](LICENSE)

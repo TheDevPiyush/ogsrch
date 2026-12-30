@@ -27,9 +27,8 @@ pub fn main() {
 
         "-g" => grep::grep_cmd(args.next(), args.next(), args.next_if_eq("--all")),
 
-        "-h" | "-help" => help::help_cmd(),
-
-        "-V" | "-version" => println!("ogsrch {} (beta)", env!("CARGO_PKG_VERSION")),
+        "-h" | "-help" | "--help" => help::help_cmd(),
+        "-V" | "-version" | "--version" => println!("ogsrch {}", env!("CARGO_PKG_VERSION")),
 
         "piyush" => println!("Merry Christmas. This project has started today on 25 Dec 2026."),
 
